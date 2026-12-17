@@ -45,7 +45,7 @@ k8s = ["kubernetes>=29.0.0"]
 dev = [
   "parameterized",
   "virtualenv>=20.28.1",
-  "flake8==7.1.1",
+  "flake8==7.4.1",
   "black>=24.3.0",
   "ufmt==2.5.0",
   "usort==1.0.5",
