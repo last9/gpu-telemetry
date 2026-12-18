@@ -1,9 +1,11 @@
+version: "2"
+
 run:
   timeout: 5m
   tests: true
 
 linters:
-  disable-all: true
+  default: none
   enable:
     - errcheck
     - govet
@@ -12,24 +14,29 @@ linters:
     - staticcheck
     - unconvert
     - unused
+    - revive
+  settings:
+    misspell:
+      locale: US
+    revive:
+      rules:
+        - name: exported
+          disabled: true
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - errcheck
+
+formatters:
+  enable:
     - gofmt
     - goimports
-    - revive
-
-linters-settings:
-  goimports:
-    local-prefixes: github.com/last9/gpu-telemetry
-  misspell:
-    locale: US
-  revive:
-    rules:
-      - name: exported
-        disabled: true
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/last9/gpu-telemetry
 
 issues:
-  exclude-rules:
-    - path: _test\.go
-      linters:
-        - errcheck
   max-issues-per-linter: 0
   max-same-issues: 0
