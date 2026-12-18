@@ -180,10 +180,18 @@ Full config: [`slurmprocessor/README.md`](./slurmprocessor/README.md).
 
 ## Dashboards & alerts
 
-Pre-built Grafana dashboards in [`dashboards/grafana/`](./dashboards/grafana/):
-multi-cluster fleet, per-pod workload, health/reliability (ECC, throttling,
-XID), DCGM profiling, inference engines (vLLM, SGLang, TGI, Triton, NIM),
-and fleet efficiency / idle detection.
+Pre-built Grafana dashboards live in [`dashboards/grafana/`](./dashboards/grafana/)
+and on [Grafana.com](https://grafana.com/orgs/last9/dashboards) (covering
+multi-cluster fleets, per-pod workloads, hardware health, DCGM profiling,
+inference engines, and idle detection). Import any of the published dashboards
+in Grafana via **Dashboards -> New -> Import** using its ID:
+
+| Dashboard | Grafana.com ID | Source JSON |
+|---|---|---|
+| Multi-Cluster GPU Fleet Overview | [`26270`](https://grafana.com/grafana/dashboards/26270) | [`00-multi-cluster-fleet.json`](./dashboards/grafana/00-multi-cluster-fleet.json) |
+| EKS GPU Workload (Per-Pod View) | [`26271`](https://grafana.com/grafana/dashboards/26271) | [`02-eks-gpu-workload.json`](./dashboards/grafana/02-eks-gpu-workload.json) |
+| GPU Hardware Health (ECC, XID, Throttling) | [`26272`](https://grafana.com/grafana/dashboards/26272) | [`insights/03-hardware-health.json`](./dashboards/grafana/insights/03-hardware-health.json) |
+| LLM Inference Performance (vLLM, SGLang, TGI, Triton, NIM) | [`26273`](https://grafana.com/grafana/dashboards/26273) | [`insights/02-inference-performance.json`](./dashboards/grafana/insights/02-inference-performance.json) |
 
 ![Multi-Cluster GPU Fleet Overview showing NVIDIA H100 and AMD MI300X clusters](./docs/screenshots/grafana-multi-cluster-fleet.png)
 
