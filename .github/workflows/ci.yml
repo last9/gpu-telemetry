@@ -22,10 +22,10 @@ jobs:
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -61,9 +61,9 @@ jobs:
       run:
         working-directory: ${{ matrix.module }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version: "1.27.3"
           cache-dependency-path: ${{ matrix.module }}/go.sum
@@ -74,23 +74,19 @@ jobs:
       - run: go test -race -count=1 ./...
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v6
+        uses: golangci/golangci-lint-action@v9
         with:
-          version: v1.64
+          version: v2.16
           working-directory: ${{ matrix.module }}
           args: --timeout=5m
-          # golangci-lint v1.64 ships with Go 1.24 — skip lint until a
-          # newer release supports the Go 1.27 toolchain used for the
-          # crypto/x509 eMudhra certificate blocklist.
-        continue-on-error: true
 
   helm:
     name: Helm chart lint + template
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: azure/setup-helm@v4
+      - uses: azure/setup-helm@v5
         with:
           version: v3.14.0
 
@@ -117,7 +113,7 @@ jobs:
     name: Dashboards + alert rules
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Validate Grafana dashboard JSON
         run: |
@@ -166,9 +162,9 @@ jobs:
     env:
       OCB_VERSION: v0.150.0
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version: "1.27.3"
 
@@ -193,7 +189,7 @@ jobs:
     name: systemd unit syntax
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Stub l9gpu binary (systemd-analyze checks ExecStart exists)
         run: |
@@ -227,9 +223,9 @@ jobs:
     name: Python wheel build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -243,7 +239,7 @@ jobs:
           python -m pip install twine
           twine check dist/*
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: python-dist
           path: dist/
@@ -255,12 +251,12 @@ jobs:
     # smoke-test the standalone l9gpu Python image.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
 
       - name: Build l9gpu image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: docker/Dockerfile
