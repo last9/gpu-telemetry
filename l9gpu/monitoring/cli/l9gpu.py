@@ -9,6 +9,7 @@ import click
 from l9gpu._version import __version__
 from l9gpu.monitoring.cli import (
     amd_monitor,
+    apple_monitor,
     cost_monitor,
     dcgm_monitor,
     fleet_health_monitor,
@@ -47,6 +48,7 @@ def main(detach: bool) -> None:
 
 main.add_command(nvml_monitor.main, name="nvml_monitor")
 main.add_command(amd_monitor.main, name="amd_monitor")
+main.add_command(apple_monitor.main, name="apple_monitor")
 main.add_command(gaudi_monitor.main, name="gaudi_monitor")
 main.add_command(dcgm_monitor.main, name="dcgm_monitor")
 main.add_command(vllm_monitor.main, name="vllm_monitor")
