@@ -136,7 +136,7 @@ def _get_cpu_brand(
 class _IOReportGPUPowerSampler:
     """Best-effort, rootless GPU power/energy sampler using macOS libIOReport.dylib."""
 
-    _kCFStringEncodingUTF8 = 0x08000100
+    _CF_STRING_ENCODING_UTF8 = 0x08000100
 
     def __init__(self) -> None:
         self._available = False
@@ -151,7 +151,7 @@ class _IOReportGPUPowerSampler:
 
     def _cfstr(self, s: str) -> ctypes.c_void_p:
         return self._cf.CFStringCreateWithCString(
-            None, s.encode("utf-8"), self._kCFStringEncodingUTF8
+            None, s.encode("utf-8"), self._CF_STRING_ENCODING_UTF8
         )
 
     def _cfstr_to_py(self, cf_str: ctypes.c_void_p) -> str:
@@ -159,7 +159,7 @@ class _IOReportGPUPowerSampler:
             return ""
         buf = ctypes.create_string_buffer(256)
         ok = self._cf.CFStringGetCString(
-            cf_str, buf, ctypes.sizeof(buf), self._kCFStringEncodingUTF8
+            cf_str, buf, ctypes.sizeof(buf), self._CF_STRING_ENCODING_UTF8
         )
         return buf.value.decode("utf-8", errors="replace") if ok else ""
 
